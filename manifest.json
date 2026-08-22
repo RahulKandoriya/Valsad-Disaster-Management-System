@@ -1,0 +1,84 @@
+{
+  "id": "in.gov.gujarat.valsad.vdms",
+  "name": "Valsad Disaster Management System (VDMS)",
+  "short_name": "VDMS Valsad",
+  "description": "Autonomous Disaster Monitoring, Hydrodynamic Early Warning, SCADA Radar & Operations Command Portal for Valsad District, Gujarat",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#111318",
+  "theme_color": "#005ac1",
+  "orientation": "any",
+  "lang": "gu",
+  "dir": "ltr",
+  "categories": ["government", "utilities", "weather", "productivity", "safety"],
+  "shortcuts": [
+    {
+      "name": "Emergency SOS & Helplines",
+      "short_name": "SOS 1077",
+      "description": "Instant 1-Tap Emergency DEOC & Police Helplines",
+      "url": "./index.html#sos",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ba1a1a'/><text x='50' y='65' font-size='42' fill='%23ffffff' text-anchor='middle' font-weight='bold'>SOS</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Interactive Vector GIS Map",
+      "short_name": "GIS Map",
+      "description": "Zero-Network Vector Map with Rivers, Bridges & Shelters",
+      "url": "./index.html#map",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23005ac1'/><text x='50' y='65' font-size='42' fill='%23ffffff' text-anchor='middle'>🗺️</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Live Doppler Radar & Weather",
+      "short_name": "Weather",
+      "description": "Real-Time Telemetry & Catchment Inflow Watch",
+      "url": "./index.html#command",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23006874'/><text x='50' y='65' font-size='42' fill='%23ffffff' text-anchor='middle'>🌧️</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Automated Daily SitRep",
+      "short_name": "SitRep",
+      "description": "GSDMA & NDMA Formatted PDF/CSV Report",
+      "url": "./index.html#sitrep",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23575e71'/><text x='50' y='65' font-size='42' fill='%23ffffff' text-anchor='middle'>📄</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23005ac1'/><path d='M25 65 Q50 30 75 65' stroke='%23ffffff' stroke-width='8' fill='none'/><circle cx='50' cy='35' r='10' fill='%23ffb4ab'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23005ac1'/><path d='M25 65 Q50 30 75 65' stroke='%23ffffff' stroke-width='8' fill='none'/><circle cx='50' cy='35' r='10' fill='%23ffb4ab'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

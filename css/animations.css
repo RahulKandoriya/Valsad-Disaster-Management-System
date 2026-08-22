@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Google Material Design 3 (M3 Expressive) Animations & Micro-Interactions
+   Valsad Disaster Management System (VDMS)
+   ========================================================================== */
+
+/* 1. Spring Pop & Micro-Bounce on Active/Hover */
+.spring-pop {
+  transition: transform var(--md-motion-duration-short) var(--md-motion-easing-spring);
+}
+.spring-pop:active {
+  transform: scale(0.95);
+}
+
+/* 2. Pulse Glow for Live Telemetry Alerts & Alarms */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 134, 0, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(234, 134, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 134, 0, 0);
+  }
+}
+
+@keyframes pulse-glow-critical {
+  0% {
+    box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(186, 26, 26, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(186, 26, 26, 0);
+  }
+}
+
+.pulsing-alert-red {
+  background-color: var(--md-sys-color-error) !important;
+  animation: pulse-glow-critical 1.2s infinite ease-in-out !important;
+}
+
+/* 3. Water Wave Simulation for Dams & River Gauges */
+@keyframes waveFlow {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: 1000px;
+  }
+}
+
+.animated-water-gauge {
+  background: linear-gradient(90deg, #005ac1, #0080ff, #005ac1);
+  background-size: 200% 100%;
+  animation: waveFlow 4s linear infinite;
+}
+
+/* 4. Slide Up for Toasts, Snackbars & Bottom Sheets */
+@keyframes slideUpToast {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUpSheet {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownSheet {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* 5. Modal Dialog & Command Palette Scale In */
+@keyframes dialogPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 6. Radar Sweep Animation */
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep-beam {
+  transform-origin: center center;
+  animation: radarSweep 3s linear infinite;
+}
+
+/* 7. Skeleton Loading Shimmer */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, 
+    var(--md-sys-color-surface-container) 25%, 
+    var(--md-sys-color-surface-container-high) 50%, 
+    var(--md-sys-color-surface-container) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+}
+
+/* 8. Ripple Effect for Buttons */
+.m3-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.m3-ripple::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.15;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease-out, height 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.m3-ripple:active::after {
+  width: 250%;
+  height: 250%;
+  opacity: 0;
+  transition: 0s;
+}
+
+/* 9. Reduced Motion Override for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="gu" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#005ac1">
+  <meta name="description" content="Valsad Disaster Management System (VDMS) - Autonomous Monitoring, Hydrodynamic Early Warning, and 1/10th Cost Operations Portal for Valsad District, Gujarat.">
+  <title>વલસાડ આપત્તિ વ્યવસ્થાપન પ્રણાલી | Valsad Disaster Command Portal</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23005ac1'/><path d='M25 65 Q50 30 75 65' stroke='%23ffffff' stroke-width='8' fill='none'/><circle cx='50' cy='35' r='10' fill='%23ffb4ab'/></svg>">
+
+  <!-- Core VDMS Material Design 3 Styles (Zero External Network Bloat) -->
+  <link rel="stylesheet" href="css/material-tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* Native High-Performance Multilingual Typography Stack */
+    body, button, input, select, textarea {
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Gujarati', 'Shruti', Roboto, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Gujarati', 'Shruti', sans-serif;
+      font-weight: 700;
+    }
+    .lang-switcher-box {
+      display: flex;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-shape-full);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-select-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 12px;
+      border-radius: var(--md-shape-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-select-btn.active {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .m3-chip {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+      padding: 6px 14px;
+      border-radius: var(--md-shape-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .m3-chip.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+    .m3-btn-small {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--md-shape-full);
+      border: 1px solid var(--md-sys-color-outline);
+      background: transparent;
+      color: var(--md-sys-color-primary);
+      cursor: pointer;
+    }
+    .m3-btn-small.primary {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+    }
+    .m3-btn-small.error {
+      background: var(--md-sys-color-error);
+      color: var(--md-sys-color-on-error);
+      border: none;
+    }
+    .popup-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--md-shape-xs);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .popup-tag.danger { background: #ffdad6; color: #410002; }
+    .popup-tag.error { background: #ffdad6; color: #ba1a1a; }
+    .popup-tag.warning { background: #ffdcbe; color: #8d4f00; }
+    .popup-tag.success { background: #c4eed0; color: #072711; }
+    .popup-tag.info { background: #d8e2ff; color: #001a41; }
+    .sitrep-paper {
+      background: var(--md-sys-color-surface-container-low);
+      border: 2px solid var(--md-sys-color-outline-variant);
+      padding: 24px;
+    }
+    .sitrep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .sitrep-id {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .sitrep-divider {
+      border: none;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      margin: 16px 0;
+    }
+    .sitrep-body-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .sitrep-block {
+      background: var(--md-sys-color-surface-container);
+      padding: 14px;
+      border-radius: var(--md-shape-lg);
+    }
+    .sitrep-block h5 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 6px;
+    }
+    .sitrep-subtable {
+      width: 100%;
+      font-size: 0.8rem;
+      border-collapse: collapse;
+    }
+    .sitrep-subtable td {
+      padding: 3px 0;
+    }
+    .dataset-item-row {
+      padding: 10px 14px;
+      border-radius: var(--md-shape-md);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .dataset-item-row:hover {
+      background: var(--md-sys-color-surface-container-high);
+    }
+    .dataset-item-row.active {
+      background: var(--md-sys-color-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+    .dataset-item-row.active b {
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .sos-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .sos-call-card {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-shape-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .sos-number-badge {
+      font-family: monospace;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--md-sys-color-error);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar with Multilingual Switcher & Quick Actions -->
+  <header class="top-app-bar" role="banner">
+    <div class="brand-section" onclick="window.vdmsApp.switchTab('command')" title="VDMS Command Portal">
+      <div class="brand-logo">
+        <span style="font-size: 1.4rem;">🛡️</span>
+      </div>
+      <div class="brand-title">
+        <h1>
+          <span data-i18n="app_title">વલસાડ આપત્તિ વ્યવસ્થાપન પ્રણાલી</span>
+          <span class="brand-badge" data-i18n="pwa_badge">VDMS PWA</span>
+        </h1>
+        <span class="brand-subtitle" data-i18n="app_subtitle">જિલ્લા આપાતકાલીન સંચાલન કેન્દ્ર (DEOC) | જીએસડીએમએ અને એનડીએમએ</span>
+      </div>
+    </div>
+
+    <!-- Live District Alert Status Ticker -->
+    <div class="alert-ticker-container" id="alert-ticker">
+      <div class="ticker-pulse" id="status-ticker-pulse"></div>
+      <div class="ticker-text" id="status-ticker-text">
+        <b>ચેતવણી તબક્કો:</b> મધુબન ડેમ વિસર્જન 1,12,500 ક્યુસેક | ઔરંગા નદી 8.85 મીટર (ભયજનક: 7.80 મીટર)
+      </div>
+    </div>
+
+    <!-- Actions & Controls -->
+    <div class="top-bar-actions">
+      <!-- Command Palette OmniSearch Trigger -->
+      <button class="search-trigger-btn" id="top-bar-search-trigger" title="Command Palette (Cmd+K / Ctrl+K)">
+        <span>🔍</span>
+        <span style="font-weight:600;" data-i18n="search_command_placeholder">શોધો...</span>
+        <span class="search-kbd-badge">⌘K</span>
+      </button>
+
+      <!-- DEOC Warning Siren Tool Button -->
+      <button class="m3-btn-small error" id="top-bar-siren-trigger" title="Emergency Siren & Voice Announcer">
+        <span>🚨</span>
+        <span data-i18n="btn_siren_tool">સાયરન</span>
+      </button>
+
+      <!-- Multilingual Language Toggle (Priority: Gujarati) -->
+      <div class="lang-switcher-box" title="Change Language">
+        <button class="lang-select-btn active" data-lang="gu" onclick="window.vdmsApp.setLanguage('gu')">ગુજરાતી</button>
+        <button class="lang-select-btn" data-lang="hi" onclick="window.vdmsApp.setLanguage('hi')">हिन्दी</button>
+        <button class="lang-select-btn" data-lang="en" onclick="window.vdmsApp.setLanguage('en')">English</button>
+      </div>
+
+      <button class="m3-btn m3-btn-tonal" id="btn-pwa-install" style="display:none;" onclick="window.vdmsApp.installPWA()">
+        <span data-i18n="install_app">📲 એપ ઇન્સ્ટોલ કરો</span>
+      </button>
+      <button class="m3-icon-btn" id="btn-theme-toggle" title="Toggle Dark/Light Theme">
+        <span id="theme-toggle-icon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Offline / Online Connection Indicator Strip -->
+  <div class="offline-banner" id="network-status-banner" style="display:none;">
+    <span>⚠️</span>
+    <span data-i18n="pwa_offline_warning">ઓફલાઇન મોડ સક્રિય - કેશ્ડ ડેટાબેઝ અને જીઆઈએસ નકશો કાર્યરત છે.</span>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Desktop / Tablet Navigation Rail -->
+    <nav class="nav-rail" aria-label="Main Navigation">
+      <a href="#command" class="nav-rail-item active" data-tab="command" title="Command Center">
+        <div class="nav-icon-container">📊</div>
+        <span data-i18n="nav_command">કમાન્ડ સેન્ટર</span>
+      </a>
+      <a href="#map" class="nav-rail-item" data-tab="map" title="Zero-Network Vector GIS Map">
+        <div class="nav-icon-container">🗺️</div>
+        <span data-i18n="nav_map">જીઆઈએસ નકશો</span>
+      </a>
+      <a href="#villages" class="nav-rail-item" data-tab="villages" title="Vulnerable Villages Directory">
+        <div class="nav-icon-container">🏘️</div>
+        <span data-i18n="nav_villages">જોખમી ગામો</span>
+      </a>
+      <a href="#bridges" class="nav-rail-item" data-tab="bridges" title="Bridges & Submersible Causeways">
+        <div class="nav-icon-container">🌉</div>
+        <span data-i18n="nav_bridges">પુલ / કોઝવે</span>
+      </a>
+      <a href="#talukas" class="nav-rail-item" data-tab="talukas" title="Taluka Risk Analytics">
+        <div class="nav-icon-container">📈</div>
+        <span data-i18n="nav_talukas">તાલુકા જોખમ</span>
+      </a>
+      <a href="#volunteers" class="nav-rail-item" data-tab="volunteers" title="Aapda Mitra Volunteer Network">
+        <div class="nav-icon-container">👤</div>
+        <span data-i18n="nav_volunteers">આપદા મિત્ર</span>
+      </a>
+      <a href="#sop" class="nav-rail-item" data-tab="sop" title="Digital SOP Decision Tree">
+        <div class="nav-icon-container">⚡</div>
+        <span data-i18n="nav_sop">ડિજિટલ એસઓપી</span>
+      </a>
+      <a href="#resources" class="nav-rail-item" data-tab="resources" title="IDRN Resource Inventory & Dispatch">
+        <div class="nav-icon-container">🚤</div>
+        <span data-i18n="nav_resources">સાધન સામગ્રી</span>
+      </a>
+      <a href="#shelters" class="nav-rail-item" data-tab="shelters" title="Shelter & Relief Camp Logistics">
+        <div class="nav-icon-container">🏠</div>
+        <span data-i18n="nav_shelters">આશ્રયસ્થાનો</span>
+      </a>
+      <a href="#hospitals" class="nav-rail-item" data-tab="hospitals" title="Health & Medical Facilities">
+        <div class="nav-icon-container">🏥</div>
+        <span data-i18n="nav_hospitals">હોસ્પિટલ</span>
+      </a>
+      <a href="#historical" class="nav-rail-item" data-tab="historical" title="Historical Disasters Timeline">
+        <div class="nav-icon-container">📜</div>
+        <span data-i18n="nav_historical">ઐતિહાસિક આપત્તિ</span>
+      </a>
+      <a href="#sitrep" class="nav-rail-item" data-tab="sitrep" title="Automated GSDMA/NDMA SitRep">
+        <div class="nav-icon-container">📄</div>
+        <span data-i18n="nav_sitrep">દૈનિક સિટરિપ</span>
+      </a>
+      <a href="#efficiency" class="nav-rail-item" data-tab="efficiency" title="1/10th Team Size & Cost Model">
+        <div class="nav-icon-container">💡</div>
+        <span data-i18n="nav_efficiency">1/10 ખર્ચ મોડેલ</span>
+      </a>
+      <a href="#claims" class="nav-rail-item" data-tab="claims" title="Livestock & Crop Loss Claims">
+        <div class="nav-icon-container">🌾</div>
+        <span data-i18n="nav_claims">નુકસાન સહાય</span>
+      </a>
+      <a href="#data" class="nav-rail-item" data-tab="data" title="Official Open Datasets">
+        <div class="nav-icon-container">📁</div>
+        <span data-i18n="nav_data">ઓપન ડેટા</span>
+      </a>
+      <a href="#sos" class="nav-rail-item" data-tab="sos" title="Emergency SOS & Aapda Mitra">
+        <div class="nav-icon-container">🚨</div>
+        <span data-i18n="nav_sos">ઇમરજન્સી SOS</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Workspace -->
+    <main class="main-wrapper" role="main">
+
+      <!-- TAB 1: COMMAND HUB -->
+      <section class="tab-content active" id="tab-command">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="command_title">🏛️ ડીઈઓસી એક્ઝિક્યુટિવ કમાન્ડ હબ</h2>
+            <p data-i18n="command_subtitle">વાસ્તવિક સમયનું જિલ્લા ટેલિમેટ્રી, મધુબન ડેમ સ્કાડા ટ્રેકિંગ અને પૂરના મોજાનું આગોતરું અનુમાન.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="m3-btn m3-btn-primary" onclick="window.vdmsApp.switchTab('map')" data-i18n="btn_open_map">🗺️ ઇન્ટરેક્ટિવ નકશો જુઓ</button>
+            <button class="m3-btn m3-btn-tonal" onclick="window.vdmsApp.switchTab('sitrep')" data-i18n="btn_view_sitrep">📄 લાઇવ સિટરિપ રિપોર્ટ</button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry & Hydrodynamic Sync Bar -->
+        <div class="live-sync-bar" id="live-sync-bar">
+          <div class="live-sync-status-group">
+            <span class="live-sync-badge" id="telemetry-sync-badge">
+              <span style="font-size:0.65rem;">●</span>
+              <span id="telemetry-sync-status-text" data-i18n="live_sync_connected">કનેક્ટેડ (Open-Meteo & GloFAS)</span>
+            </span>
+            <span class="live-sync-time" id="telemetry-last-sync-time">છેલ્લું અપડેટ: હમણાં જ</span>
+          </div>
+
+          <div class="live-sync-actions">
+            <!-- Mode Toggle Pill -->
+            <div class="mode-toggle-pill" title="Switch Telemetry Mode">
+              <button class="mode-toggle-btn active" id="btn-mode-live" onclick="window.telemetryEngine.setMode('live')" data-i18n="btn_switch_live">🔴 લાઇવ ફીડ</button>
+              <button class="mode-toggle-btn" id="btn-mode-sim" onclick="window.telemetryEngine.setMode('simulated')" data-i18n="btn_switch_sim">🧪 સિમ્યુલેશન</button>
+            </div>
+
+            <button class="m3-btn-small primary" onclick="window.vdmsApp.refreshTelemetry()" data-i18n="btn_sync_now" title="Fetch Latest Weather & Discharge">
+              🔄 ડેટા રિફ્રેશ
+            </button>
+            <button class="m3-btn-small" onclick="window.vdmsApp.openWeatherRadarModal()" data-i18n="btn_open_radar" title="View Live Doppler Rain Radar & 7-Day Outlook">
+              🛰️ રડાર અને અનુમાન
+            </button>
+            <button class="m3-btn-small" onclick="window.vdmsApp.openDataSourcesModal()" data-i18n="btn_data_sources" title="Inspect Active Telemetry Feeds">
+              📡 ડેટા સ્ત્રોત
+            </button>
+          </div>
+        </div>
+
+        <!-- Cyclone / Low Pressure Watch Alert (Dynamic) -->
+        <div id="cyclone-watch-container"></div>
+
+        <!-- Live Realtime Weather & 6-Taluka Rainfall Card -->
+        <div id="live-weather-card-container"></div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="grid-4">
+          <div class="m3-card kpi-card">
+            <div class="kpi-icon-box blue">🌧️</div>
+            <div class="kpi-info">
+              <span class="kpi-title" data-i18n="kpi_rain_title">24 કલાકમાં મહત્તમ વરસાદ</span>
+              <span class="kpi-value" id="kpi-val-rain">184.5 mm</span>
+              <span class="kpi-trend up" data-i18n="kpi_rain_desc">કપરાડા (ગુજરાતનું ચેરાપુંજી)</span>
+            </div>
+          </div>
+
+          <div class="m3-card kpi-card">
+            <div class="kpi-icon-box red">🌊</div>
+            <div class="kpi-info">
+              <span class="kpi-title" data-i18n="kpi_dam_title">મધુબન ડેમ પાણીનો પ્રવાહ</span>
+              <span class="kpi-value" id="kpi-val-dam">112,500 Cfs</span>
+              <span class="kpi-trend up" data-i18n="kpi_dam_desc">10 માંથી 8 રેડિયલ દરવાજા ખુલ્લા</span>
+            </div>
+          </div>
+
+          <div class="m3-card kpi-card">
+            <div class="kpi-icon-box amber">📡</div>
+            <div class="kpi-info">
+              <span class="kpi-title" data-i18n="kpi_river_title">ઔરંગા નદી ગેજ (છીપવાડ)</span>
+              <span class="kpi-value" id="kpi-val-river">8.85 m</span>
+              <span class="kpi-trend up" data-i18n="kpi_river_desc">ચેતવણી સ્તર (7.80 મીટર) કરતાં વધુ</span>
+            </div>
+          </div>
+
+          <div class="m3-card kpi-card">
+            <div class="kpi-icon-box green">🏠</div>
+            <div class="kpi-info">
+              <span class="kpi-title" data-i18n="kpi_evac_title">સલામત આશ્રયસ્થાનોમાં નાગરિકો</span>
+              <span class="kpi-value">3,120 Evacuees</span>
+              <span class="kpi-trend neutral" data-i18n="kpi_evac_desc">8 સક્રિય રાહત કેન્દ્રોમાં</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- River Gauges Live Stream -->
+        <div class="section-header" style="margin-top:12px;margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:1.25rem;" data-i18n="telemetry_section_title">📡 લાઇવ નદી બેસિન ટેલિમેટ્રી (અવિરત મોનિટરિંગ)</h3>
+            <p style="font-size:0.85rem;" data-i18n="telemetry_section_subtitle">સ્વચાલિત રડાર અને અલ્ટ્રાસોનિક IoT સેન્સર દ્વારા મિલિમીટર ચોકસાઈ સાથે ડેટા સ્વીકારાય છે.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" id="command-river-gauges-grid"></div>
+
+        <!-- Simulation & Downstream Wave Projection Controls -->
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="m3-card">
+            <h3 data-i18n="sim_controls_title">⚙️ લાઇવ હાઇડ્રોડાયનેમિક સિમ્યુલેશન અને પૂર મોડેલર</h3>
+            <p style="font-size:0.85rem;color:var(--md-sys-color-outline);margin-bottom:16px;" data-i18n="sim_controls_subtitle">
+              મધુબન ડેમના દરવાજા અને વરસાદની તીવ્રતા બદલીને પૂરના મોજાની આગોતરી ચેતવણી સમય ચકાસો.
+            </p>
+
+            <div style="margin-bottom:16px;">
+              <label style="font-size:0.85rem;font-weight:600;display:flex;justify-content:space-between;">
+                <span data-i18n="sim_dam_label">મધુબન ડેમ વિસર્જન સિમ્યુલેશન</span>
+                <b id="sim-dam-display">1,12,500 Cusecs</b>
+              </label>
+              <input type="range" min="50000" max="180000" step="5000" value="112500" oninput="document.getElementById('sim-dam-display').textContent = Number(this.value).toLocaleString() + ' Cusecs'; window.telemetryEngine.setSimulatedDischarge(this.value)" style="width:100%;margin-top:6px;">
+            </div>
+
+            <div>
+              <label style="font-size:0.85rem;font-weight:600;display:flex;justify-content:space-between;">
+                <span data-i18n="sim_rain_label">કપરાડા / ધરમપુર કેચમેન્ટમાં વરસાદની તીવ્રતા</span>
+                <b id="sim-rain-display">30 mm/hr</b>
+              </label>
+              <input type="range" min="5" max="80" step="5" value="30" oninput="document.getElementById('sim-rain-display').textContent = this.value + ' mm/hr'; window.telemetryEngine.setSimulatedRain(this.value)" style="width:100%;margin-top:6px;">
+            </div>
+          </div>
+
+          <div class="m3-card">
+            <h3 data-i18n="wave_eta_title">⏱️ ડાઉનસ્ટ્રીમ પૂરના મોજાનો આગમન સમય (ETA) અને જોખમી વિસ્તાર</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+              <div style="background:var(--md-sys-color-surface-container-high);padding:12px;border-radius:var(--md-shape-md);display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <b data-i18n="dam_to_vapi">મધુબન ડેમ ➔ વાપી શહેર વિયર</b>
+                  <div style="font-size:0.75rem;color:var(--md-sys-color-outline)">Distance: 28 km | Velocity: 3.1 m/s</div>
+                </div>
+                <span class="gauge-status-badge warning">ETA: 2.5 Hours</span>
+              </div>
+
+              <div style="background:var(--md-sys-color-surface-container-high);padding:12px;border-radius:var(--md-shape-md);display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <b data-i18n="bhairvi_to_valsad">ભૈરવી ગેજ ➔ વલસાડ શહેર (છીપવાડ)</b>
+                  <div style="font-size:0.75rem;color:var(--md-sys-color-outline)">Distance: 22 km | Auranga Channel</div>
+                </div>
+                <span class="gauge-status-badge danger">ETA: 3.8 Hours</span>
+              </div>
+
+              <div style="background:var(--md-sys-color-surface-container-high);padding:12px;border-radius:var(--md-shape-md);display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <b data-i18n="threatened_wards">સંભવિત પ્રભાવિત વિસ્તારો</b>
+                  <div style="font-size:0.75rem;color:var(--md-sys-color-outline)" data-i18n="threatened_list">છીપવાડ, કૈલાશ રોડ, હનુમાન ભાગડા, ચલા, સલવાવ</div>
+                </div>
+                <button class="m3-btn-small primary" onclick="window.vdmsApp.openBroadcastModal()" data-i18n="btn_trigger_cap">CAP ચેતવણી મોકલો</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deeper Real-Time Hazard Intelligence Row (Marine, Air Quality, Soil Moisture) -->
+        <div class="grid-3" style="margin-top:16px;">
+          <!-- 1. Coastal Marine & Fishermen Safety Card -->
+          <div class="marine-sea-card" id="marine-sea-widget">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h4 style="font-size:1.05rem;" data-i18n="marine_coastal_title">🌊 દરિયાકાંઠો અને માછીમાર સુરક્ષા (Arabian Sea)</h4>
+                <span style="font-size:0.75rem;color:var(--md-sys-color-outline)">Valsad 63km Coastline • Open-Meteo Marine / ECMWF</span>
+              </div>
+              <span class="gauge-status-badge" id="marine-advisory-badge">SAFE</span>
+            </div>
+
+            <div class="grid-2" style="margin:0;gap:8px;">
+              <div class="wave-stat-pill">
+                <span>🌊 મોજાની ઊંચાઈ:</span>
+                <b id="marine-wave-height">1.60 m</b>
+              </div>
+              <div class="wave-stat-pill">
+                <span>⏱️ મોજાનો સમય:</span>
+                <b id="marine-wave-period">6.7 s</b>
+              </div>
+              <div class="wave-stat-pill">
+                <span>🌀 સ્વેલ મોજા:</span>
+                <b id="marine-swell-height">1.18 m</b>
+              </div>
+              <div class="wave-stat-pill">
+                <span>🧭 દિશા / Vector:</span>
+                <b id="marine-wave-dir">246° (WSW)</b>
+              </div>
+            </div>
+
+            <div id="marine-tidal-surge-banner" style="background:var(--md-sys-color-surface-container-high);padding:8px 12px;border-radius:var(--md-shape-md);font-size:0.78rem;display:flex;align-items:center;gap:6px;">
+              <span>🌊</span>
+              <span id="marine-tidal-surge-text">હાઇ ટાઇડ સાનુકૂળ - નદી મુખ પર સામાન્ય પ્રવાહ</span>
+            </div>
+          </div>
+
+          <!-- 2. Vapi GIDC Industrial Air Quality & Chemical Sensors Card -->
+          <div class="m3-card" id="air-quality-widget">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h4 style="font-size:1.05rem;" data-i18n="air_quality_title">🏭 વાપી જીઆઈડીસી ઔદ્યોગિક હવા ગુણવત્તા & કેમિકલ સેન્સર</h4>
+                <span style="font-size:0.75rem;color:var(--md-sys-color-outline)">Vapi MAH Industrial Belt • Open-Meteo CPCB Air</span>
+              </div>
+              <span class="gauge-status-badge normal" id="vapi-aqi-badge">AQI: 54 (Good)</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-top:4px;">
+              <div class="chemical-gas-chip">
+                <span class="gas-name">SO₂ Gas</span>
+                <span class="gas-val" id="vapi-so2-val">0.9 µg/m³</span>
+              </div>
+              <div class="chemical-gas-chip">
+                <span class="gas-name">NO₂ Gas</span>
+                <span class="gas-val" id="vapi-no2-val">2.0 µg/m³</span>
+              </div>
+              <div class="chemical-gas-chip">
+                <span class="gas-name">CO Level</span>
+                <span class="gas-val" id="vapi-co-val">120 µg/m³</span>
+              </div>
+              <div class="chemical-gas-chip">
+                <span class="gas-name">PM 2.5</span>
+                <span class="gas-val" id="vapi-pm25-val">10.9 µg/m³</span>
+              </div>
+              <div class="chemical-gas-chip">
+                <span class="gas-name">PM 10</span>
+                <span class="gas-val" id="vapi-pm10-val">22.1 µg/m³</span>
+              </div>
+              <div class="chemical-gas-chip">
+                <span class="gas-name">Ozone (O₃)</span>
+                <span class="gas-val" id="vapi-ozone-val">44.0 µg/m³</span>
+              </div>
+            </div>
+
+            <div style="font-size:0.75rem;color:var(--md-sys-color-outline);display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <span>વાપી કેમિકલ લિકેજ થ્રેશોલ્ડ: સામાન્ય</span>
+              <button class="m3-btn-small" onclick="window.vdmsMap.triggerPlumeSimulation('United Phosphorus Ltd (UPL Phase 1)')">💨 Plume Sim</button>
+            </div>
+          </div>
+
+          <!-- 3. Catchment Soil Saturation & Runoff Index Card -->
+          <div class="m3-card" id="soil-hydrology-widget">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <h4 style="font-size:1.05rem;" data-i18n="soil_saturation_title">🌱 કેચમેન્ટ જમીન સંતૃપ્તિ અને રનઓફ ઇન્ડેક્સ</h4>
+                <span style="font-size:0.75rem;color:var(--md-sys-color-outline)">Kaprada & Dharampur Hills • Soil Moisture Hydrology</span>
+              </div>
+              <span class="gauge-status-badge warning" id="soil-saturation-badge">80% Saturated</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
+                  <span>કપરાડા પર્વતીય કેચમેન્ટ ભેજ:</span>
+                  <b id="soil-kaprada-percent">78.5%</b>
+                </div>
+                <div class="soil-moisture-track">
+                  <div class="soil-moisture-fill" id="soil-kaprada-bar" style="width:78.5%;background-color:var(--md-sys-color-primary)"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
+                  <span>ધરમપુર ઔરંગા ગોર્જ ભેજ:</span>
+                  <b id="soil-dharampur-percent">82.0%</b>
+                </div>
+                <div class="soil-moisture-track">
+                  <div class="soil-moisture-fill" id="soil-dharampur-bar" style="width:82.0%;background-color:var(--md-sys-color-primary)"></div>
+                </div>
+              </div>
+
+              <div style="background:var(--md-sys-color-surface-container-high);padding:8px 12px;border-radius:var(--md-shape-md);font-size:0.75rem;display:flex;justify-content:space-between;">
+                <span>રનઓફ કન્વર્ઝન રેટ: <b id="soil-runoff-multiplier">0.82 (82% Runoff)</b></span>
+                <span>ઇવેપોટ્રાન્સપિરેશન: <b>2.8 mm/day</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VECTOR GIS MAP -->
+      <section class="tab-content" id="tab-map">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="map_title">🗺️ વલસાડ જિલ્લાનો વાસ્તવિક જીઆઈએસ નકશો</h2>
+            <p data-i18n="map_subtitle">6 તાલુકાઓ, નદીઓના પ્રવાહ, મધુબન ડેમ, આશ્રયસ્થાનો, વાપી જીઆઈડીસી અને પૂર પ્રભાવિત વિસ્તારોનું સચોટ નિરૂપણ.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="m3-btn m3-btn-tonal" onclick="window.vdmsMap.focusLocation(20.48, 73.05, 1.0)">જિલ્લો (Overview)</button>
+            <button class="m3-btn m3-btn-tonal" onclick="window.vdmsMap.focusLocation(20.2520, 73.1550, 3.2)">મધુબન ડેમ</button>
+            <button class="m3-btn m3-btn-tonal" onclick="window.vdmsMap.focusLocation(20.6030, 72.9290, 3.5)">વલસાડ શહેર હોટસ્પોટ</button>
+            <button class="m3-btn m3-btn-tonal" onclick="window.vdmsMap.focusLocation(20.3712, 72.9048, 3.2)">વાપી કેમિકલ હબ</button>
+          </div>
+        </div>
+
+        <div class="map-canvas-container" style="height:620px;">
+          <div id="valsad-interactive-map" style="width:100%;height:100%;"></div>
+
+          <!-- Layer Filters Panel -->
+          <div class="map-controls-panel">
+            <span class="map-controls-title" data-i18n="map_layer_filters">જીઆઈએસ સ્તર ફિલ્ટર્સ</span>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('rivers', this.checked)">
+              <span data-i18n="layer_rivers">🌊 નદીઓ અને મધુબન ડેમ</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('hotspots', this.checked)">
+              <span data-i18n="layer_hotspots">⚠️ સંવેદનશીલ પૂર હોટસ્પોટ્સ</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('bridges', this.checked)">
+              <span data-i18n="layer_bridges">🌉 પુલ અને કોઝવે</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('shelters', this.checked)">
+              <span data-i18n="layer_shelters">🏠 રાહત આશ્રયસ્થાનો</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('hospitals', this.checked)">
+              <span data-i18n="layer_hospitals">🏥 ઇમરજન્સી હોસ્પિટલો</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('chemical', this.checked)">
+              <span data-i18n="layer_chemical">🏭 કેમિકલ ફેક્ટરીઓ (MAH)</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('chemicalPlume', this.checked)">
+              <span data-i18n="layer_plume">💨 ઝેરી ગેસ લિકેજ સિમ્યુલેટર</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('volunteers', this.checked)">
+              <span data-i18n="layer_volunteers">👤 આપદા મિત્ર સ્વયંસેવકો</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('gauges', this.checked)">
+              <span data-i18n="layer_gauges">📡 IoT નદી સેન્સર્સ</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('weather', this.checked)">
+              <span>🌤️ લાઇવ હવામાન & વરસાદ</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('wind', this.checked)">
+              <span>💨 લાઇવ પવન દિશા વેક્ટર</span>
+            </label>
+            <label class="layer-toggle-label">
+              <input type="checkbox" checked onchange="window.vdmsMap.toggleLayer('inundationZone', this.checked)">
+              <span data-i18n="layer_inundation">🌊 સંભવિત ડૂબ ક્ષેત્ર</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Chemical Gas Plume Modeler Toolbar -->
+        <div class="m3-card" style="margin-top:16px;">
+          <h4 data-i18n="plume_tool_title">💨 વાપી જીઆઈડીસી ઔદ્યોગિક ઝેરી ગેસ લિકેજ મોડેલર (ALOHA / Gaussian)</h4>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);margin-bottom:12px;" data-i18n="plume_tool_sub">
+            પવનની દિશા અને ઝડપ અનુસાર વાયુ પ્રસરણનો વાસ્તવિક નકશા પર વિસ્તાર જુઓ.
+          </p>
+          <div class="grid-4" style="margin-bottom:8px;">
+            <div>
+              <label style="font-size:0.75rem;font-weight:700" data-i18n="plume_chem_label">રાસાયણિક પદાર્થ</label>
+              <select id="plume-chemical-select" class="filter-select" style="width:100%" onchange="window.vdmsMap.triggerPlumeSimulation('United Phosphorus Ltd (UPL Phase 1)')">
+                <option value="Chlorine Gas (Cl2)">Chlorine Gas (Cl2) - Toxic Inhalation</option>
+                <option value="Liquid Ammonia (NH3)">Liquid Ammonia (NH3) - Alkaline Vapor</option>
+                <option value="Oleum 65% (SO3)">Oleum 65% (SO3) - Corrosive Acid Fumes</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem;font-weight:700" data-i18n="plume_wind_dir_label">પવનની દિશા</label>
+              <select id="plume-wind-dir" class="filter-select" style="width:100%" onchange="window.vdmsMap.triggerPlumeSimulation('United Phosphorus Ltd (UPL Phase 1)')">
+                <option value="SW">South-West (Blowing to Vapi Town)</option>
+                <option value="W">West (Blowing to Chala/Dungra)</option>
+                <option value="NW">North-West (Blowing to Gunjan)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem;font-weight:700" data-i18n="plume_wind_speed_label">પવનની ઝડપ</label>
+              <select id="plume-wind-speed" class="filter-select" style="width:100%" onchange="window.vdmsMap.triggerPlumeSimulation('United Phosphorus Ltd (UPL Phase 1)')">
+                <option value="18">18 km/h (Moderate Breeze)</option>
+                <option value="25">25 km/h (Strong Breeze)</option>
+                <option value="10">10 km/h (Light Air)</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="m3-btn m3-btn-error" style="width:100%" onclick="window.vdmsMap.triggerPlumeSimulation('United Phosphorus Ltd (UPL Phase 1)')" data-i18n="btn_run_plume">
+                💨 ગેસ મોડેલ ચલાવો
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VULNERABLE VILLAGES DIRECTORY -->
+      <section class="tab-content" id="tab-villages">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="villages_title">🏘️ સંવેદનશીલ ગામો અને વોર્ડ ડેટાબેઝ</h2>
+            <p data-i18n="villages_subtitle">35 થી વધુ અતિ સંવેદનશીલ પૂર અને વાવાઝોડા પ્રભાવિત ગામોની વસ્તી, ઐતિહાસિક પાણીની ઊંડાઈ અને સ્થળાંતર માર્ગો.</p>
+          </div>
+        </div>
+        <div id="village-explorer-container"></div>
+      </section>
+
+      <!-- TAB 4: BRIDGES & CAUSEWAYS -->
+      <section class="tab-content" id="tab-bridges">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="bridges_title">🌉 પુલ અને કોઝવે ડૂબ મોનિટરિંગ</h2>
+            <p data-i18n="bridges_subtitle">15 મુખ્ય પુલ અને કોઝવેના જળસ્તર, ડૂબવાની ચેતવણી અને ટ્રાફિક ડાયવર્ઝન માર્ગો.</p>
+          </div>
+        </div>
+        <div id="bridge-monitor-container"></div>
+      </section>
+
+      <!-- TAB 5: TALUKA ANALYTICS -->
+      <section class="tab-content" id="tab-talukas">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="talukas_title">📊 તાલુકા વાઇઝ જોખમ વિશ્લેષણ અને પ્રોફાઇલ</h2>
+            <p data-i18n="talukas_subtitle">વલસાડ જિલ્લાના તમામ 6 તાલુકાઓનો પૂર, વાવાઝોડું, કેમિકલ અને ફ્લેશ ફ્લડ જોખમ સ્કોર.</p>
+          </div>
+        </div>
+        <div id="taluka-analytics-container"></div>
+      </section>
+
+      <!-- TAB 6: AAPDA MITRA VOLUNTEERS -->
+      <section class="tab-content" id="tab-volunteers">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="volunteers_title">👤 આપદા મિત્ર સ્વયંસેવક નેટવર્ક</h2>
+            <p data-i18n="volunteers_subtitle">પ્રશિક્ષિત આપદા મિત્ર બટાલિયનની કુશળતા, બ્લડ ગ્રુપ, પીપીઈ કીટ અને 1-ક્લિક મોબિલાઇઝેશન.</p>
+          </div>
+        </div>
+        <div id="volunteer-roster-container"></div>
+      </section>
+
+      <!-- TAB 7: DIGITAL SOPS -->
+      <section class="tab-content" id="tab-sop">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sop_title">⚡ ડિજિટલ એસઓપી અને નિર્ણય વૃક્ષ</h2>
+            <p data-i18n="sop_subtitle">જીએસડીએમએ અને એનડીએમએ ની માર્ગદર્શિકા મુજબ સ્વચાલિત પગલાં અને ચેકલિસ્ટ.</p>
+          </div>
+        </div>
+        <div id="sop-decision-tree-container"></div>
+      </section>
+
+      <!-- TAB 8: IDRN RESOURCES -->
+      <section class="tab-content" id="tab-resources">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="idrn_title">🚤 આઈડીઆરએન સાધન સામગ્રી અને સ્માર્ટ ડિસ્પેચ</h2>
+            <p data-i18n="idrn_subtitle">6 તાલુકાઓમાં ઉપલબ્ધ બોટ, પંપ, જેસીબી, ઓક્સિજન અને ગેસ સૂટની યાદી સાથે સૌથી નજીકના વાહનનું રુટિંગ.</p>
+          </div>
+        </div>
+        <div id="resource-inventory-container"></div>
+      </section>
+
+      <!-- TAB 9: SHELTERS -->
+      <section class="tab-content" id="tab-shelters">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="shelters_title">🏠 આશ્રયસ્થાનો અને રાહત કેમ્પ વ્યવસ્થાપન</h2>
+            <p data-i18n="shelters_subtitle">વાસ્તવિક સમયમાં બેડ ક્ષમતા, ભોજન સામગ્રી ગણતરી અને ત્વરિત ક્યુઆર કોડ ચેક-ઇન સિમ્યુલેટર.</p>
+          </div>
+        </div>
+        <div id="shelter-manager-container"></div>
+      </section>
+
+      <!-- TAB 10: HOSPITALS & HEALTH -->
+      <section class="tab-content" id="tab-hospitals">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="hospitals_title">🏥 આરોગ્ય સુવિધાઓ અને તબીબી સજ્જતા</h2>
+            <p data-i18n="hospitals_subtitle">સિવિલ હોસ્પિટલ, સીએચસી અને પીએચસીમાં આઈસીયુ બેડ, ઓક્સિજન, સાપ કરડવાની વિરોધી દવા (ASV) અને એમ્બ્યુલન્સ.</p>
+          </div>
+        </div>
+        <div id="health-monitor-container"></div>
+      </section>
+
+      <!-- TAB 11: HISTORICAL DISASTERS -->
+      <section class="tab-content" id="tab-historical">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="historical_title">📜 ઐતિહાસિક આપત્તિઓ અને શીખેલા પાઠ</h2>
+            <p data-i18n="historical_subtitle">ભૂતકાળના 6 ગંભીર આપત્તિ બનાવો અને જૂની પદ્ધતિઓ સામે VDMS ટેકનોલોજીના કાયમી ઉકેલો.</p>
+          </div>
+        </div>
+        <div id="historical-timeline-container"></div>
+      </section>
+
+      <!-- TAB 12: SITREP GENERATOR -->
+      <section class="tab-content" id="tab-sitrep">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sitrep_title">📄 સ્વચાલિત દૈનિક આપત્તિ અહેવાલ (સિટરિપ)</h2>
+            <p data-i18n="sitrep_subtitle">લાઇવ ડેટાબેઝમાંથી એક જ ક્લિકમાં જીએસડીએમએ અને એનડીએમએ માન્ય પીડીએફ અને સીએસવી અહેવાલ.</p>
+          </div>
+        </div>
+        <div id="sitrep-preview-container"></div>
+      </section>
+
+      <!-- TAB 13: 1/10TH ROI MODEL & BOTTLENECKS -->
+      <section class="tab-content" id="tab-efficiency">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="efficiency_title">💡 1/10 ટીમ કદ અને 90% ખર્ચ ઘટાડો મોડેલ</h2>
+            <p data-i18n="efficiency_subtitle">ગણિત આધારિત પુરાવા, માનવશક્તિ વિતરણ અને 8 જટિલ સમસ્યાઓના આધુનિક ટેકનોલોજી આધારિત ઉકેલો.</p>
+          </div>
+        </div>
+        <div id="efficiency-calculator-container"></div>
+      </section>
+
+      <!-- TAB 14: DAMAGE CLAIMS -->
+      <section class="tab-content" id="tab-claims">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="claims_title">🌾 પશુપાલન અને પાક નુકસાન ડિજિટલ સહાય પોર્ટલ</h2>
+            <p data-i18n="claims_subtitle">પૂર અને વાવાઝોડાથી પશુ કે પાક નુકસાનના કિસ્સામાં જીઓ-ટેગ ફોટો અપલોડ અને સીધા બેંક ખાતામાં સહાય (DBT).</p>
+          </div>
+        </div>
+        <div id="damage-claims-container"></div>
+      </section>
+
+      <!-- TAB 15: OPEN DATA -->
+      <section class="tab-content" id="tab-data">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="data_title">📁 સત્તાવાર ઓપન ડેટાસેટ્સ અને દસ્તાવેજ ખજાનો</h2>
+            <p data-i18n="data_subtitle">વલસાડ આપત્તિ વ્યવસ્થાપનના તમામ 11 સત્તાવાર સીએસવી ડેટાસેટ્સ બ્રાઉઝરમાં જુઓ અને ડાઉનલોડ કરો.</p>
+          </div>
+        </div>
+        <div id="data-vault-container"></div>
+      </section>
+
+      <!-- TAB 16: CITIZEN SOS & AAPDA MITRA -->
+      <section class="tab-content" id="tab-sos">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="sos_title">🚨 ઇમરજન્સી SOS અને આપદા મિત્ર પોર્ટલ</h2>
+            <p data-i18n="sos_subtitle">24x7 કન્ટ્રોલ રૂમ નંબર, નજીકનું સૌથી ઊંચું આશ્રયસ્થાન અને ઓફલાઇન એસએમએસ મોકલવાનું સાધન.</p>
+          </div>
+        </div>
+
+        <div class="sos-card-grid" style="margin-bottom:24px;">
+          <div class="sos-call-card">
+            <span style="font-size:2rem;">🛡️</span>
+            <div class="sos-number-badge">1077</div>
+            <b>વલસાડ ડીઈઓસી હેલ્પલાઇન</b>
+            <p style="font-size:0.8rem;color:var(--md-sys-color-outline)">24x7 ટોલ ફ્રી જિલ્લા કન્ટ્રોલ રૂમ</p>
+            <a href="tel:1077" class="m3-btn m3-btn-error" style="width:100%">📞 Dial 1077</a>
+          </div>
+
+          <div class="sos-call-card">
+            <span style="font-size:2rem;">🚓</span>
+            <div class="sos-number-badge">112</div>
+            <b>રાષ્ટ્રીય ઇમરજન્સી (પોલીસ)</b>
+            <p style="font-size:0.8rem;color:var(--md-sys-color-outline)">અખિલ ભારતીય પોલીસ કન્ટ્રોલ</p>
+            <a href="tel:112" class="m3-btn m3-btn-primary" style="width:100%">📞 Dial 112</a>
+          </div>
+
+          <div class="sos-call-card">
+            <span style="font-size:2rem;">🚑</span>
+            <div class="sos-number-badge">108</div>
+            <b>108 મેડિકલ એમ્બ્યુલન્સ</b>
+            <p style="font-size:0.8rem;color:var(--md-sys-color-outline)">તાત્કાલિક તબીબી સારવાર વાહન</p>
+            <a href="tel:108" class="m3-btn m3-btn-tonal" style="width:100%">📞 Dial 108</a>
+          </div>
+
+          <div class="sos-call-card">
+            <span style="font-size:2rem;">🚒</span>
+            <div class="sos-number-badge">101</div>
+            <b>ફાયર અને રેસ્ક્યુ સેવા</b>
+            <p style="font-size:0.8rem;color:var(--md-sys-color-outline)">નગરપાલિકા અને વાપી જીઆઈડીસી ફાયર</p>
+            <a href="tel:101" class="m3-btn m3-btn-tonal" style="width:100%">📞 Dial 101</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="m3-card">
+            <h3 data-i18n="btn_locate_shelter">📍 સૌથી નજીકનું સલામત આશ્રયસ્થાન શોધો</h3>
+            <p style="font-size:0.85rem;color:var(--md-sys-color-outline);margin-bottom:16px;">
+              તમારા જીપીએસ સ્થાન પરથી સૌથી નજીકનું ઊંચાણવાળું આશ્રયસ્થાન અને નેવિગેશન માર્ગ બતાવે છે.
+            </p>
+            <button class="m3-btn m3-btn-primary" onclick="window.vdmsApp.routeToShelter(20.5980, 72.9050)" data-i18n="btn_locate_shelter">
+              📍 સૌથી નજીકનું સલામત આશ્રયસ્થાન શોધો
+            </button>
+          </div>
+
+          <div class="m3-card">
+            <h3>💬 ઓફલાઇન SMS SOS મેસેજ</h3>
+            <p style="font-size:0.85rem;color:var(--md-sys-color-outline);margin-bottom:14px;">
+              ઇન્ટરનેટ બંધ હોય ત્યારે આપોઆપ જીપીએસ સ્થાન સાથે 1077 / 112 પર એસએમએસ મોકલે છે.
+            </p>
+            <a href="sms:1077?body=EMERGENCY SOS: Marooned in Valsad. Need rescue boat. Location: 20.6030N, 72.9290E" class="m3-btn m3-btn-outlined" style="width:100%" data-i18n="btn_send_offline_sms">
+              📲 ઓફલાઇન SOS SMS મોકલો
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Emergency Floating Action Button (FAB) -->
+  <button class="emergency-fab" id="btn-emergency-broadcast" aria-label="Trigger Emergency Broadcast">
+    <span>📢</span>
+    <span>CAP Broadcast</span>
+  </button>
+
+  <!-- Emergency Broadcast Modal Dialog -->
+  <div class="m3-dialog-backdrop" id="emergency-broadcast-modal">
+    <div class="m3-dialog-box" role="dialog" aria-modal="true" aria-labelledby="broadcast-title">
+      <h3 id="broadcast-title" style="color:var(--md-sys-color-error)" data-i18n="cap_modal_title">📢 કોમન એલર્ટિંગ પ્રોટોકોલ (CAP) મલ્ટિચેનલ બ્રોડકાસ્ટ</h3>
+      <p style="font-size:0.875rem;color:var(--md-sys-color-outline)" data-i18n="cap_modal_desc">
+        વલસાડ જિલ્લાના નિર્ધારિત જોખમી ક્ષેત્રના તમામ મોબાઇલ ફોન પર તત્કાલ આપાતકાલીન મેસેજ મોકલો.
+      </p>
+
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px" data-i18n="cap_target_channels">લક્ષિત પ્રસારણ માધ્યમો</label>
+        <select id="broadcast-channel-select" class="filter-select" style="width:100%">
+          <option value="ALL">All Channels (Cell Broadcast + SMS + Gujarati IVR + Sirens)</option>
+          <option value="SMS">Geofenced SMS & WhatsApp Only</option>
+          <option value="IVR">Automated Gujarati Voice Call Broadcast</option>
+          <option value="SIREN">Riverbank Electronic Sirens Only</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px" data-i18n="cap_msg_label">ચેતવણી સંદેશ (Message)</label>
+        <textarea id="broadcast-message-text" rows="3" style="width:100%;padding:10px;border-radius:var(--md-shape-md);border:1px solid var(--md-sys-color-outline);background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface)">⚠️ GSDMA ALERT: ઔરંગા અને દમણગંગા નદીઓમાં પાણીની આવક વધી રહી છે. નજીકના આશ્રયસ્થાનમાં સલામત સ્થળાંતર કરો. બોટ રેસ્ક્યુ માટે 1077 ડાયલ કરો.</textarea>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="m3-btn m3-btn-tonal" onclick="window.vdmsApp.closeBroadcastModal()" data-i18n="btn_cancel">રદ કરો</button>
+        <button class="m3-btn m3-btn-error" onclick="window.vdmsApp.sendEmergencyBroadcast()" data-i18n="btn_broadcast_now">🚀 હમણાં જ પ્રસારિત કરો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Sources Inspector Modal Dialog -->
+  <div class="m3-dialog-backdrop" id="data-sources-modal">
+    <div class="m3-dialog-box" style="max-width:700px;" role="dialog" aria-modal="true" aria-labelledby="data-sources-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="data-sources-title" style="color:var(--md-sys-color-primary)" data-i18n="data_source_modal_title">📡 રીઅલટાઇમ ડેટા ફીડ્સ અને ટેલિમેટ્રી સ્ત્રોત</h3>
+        <span class="live-sync-badge">● LIVE SYNC ACTIVE</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--md-sys-color-outline);margin-bottom:16px;">
+        વલસાડ જિલ્લા આપત્તિ વ્યવસ્થાપન પોર્ટલ (VDMS) નીચેના સત્તાવાર અને રીઅલ-ટાઇમ ઓપન API ફીડ્સ સાથે સીધું જોડાયેલું છે:
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding-right:4px;">
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>1. Open-Meteo High-Resolution Multi-Station Weather Model</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            વલસાડ, કપરાડા, ધરમપુર, પારડી, વાપી, ઉમરગામ અને મધુબન ડેમ કેચમેન્ટના 7 સ્વતંત્ર સ્ટેશનો પરથી વાસ્તવિક તાપમાન, ભેજ, પવનની દિશા/ઝડપ, વાતાવરણીય દબાણ, વરસાદી દર (mm/h) અને 7-દિવસનું પૂર્વાનુમાન.
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: api.open-meteo.com/v1/forecast (7 Geo-Coordinates Batch)
+          </div>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>2. GloFAS Copernicus Global Flood Awareness System</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            ઔરંગા, દમણગંગા, પાર, કોલક અને વરોલી નદી બેસિનનો વાસ્તવિક નદી પ્રવાહ (m³/s) અને આગામી 7 દિવસનું હાઇડ્રોલોજિકલ મોડેલિંગ.
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: flood-api.open-meteo.com/v1/flood (GloFAS River Basin Grids)
+          </div>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>3. SEOC / GSDMA Hydrodynamic Gauge Calibrator</b>
+            <span class="data-source-badge" style="background:#d8e2ff;color:#001a41">CALIBRATED</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            કપરાડા અને ધરમપુર કેચમેન્ટના વરસાદ આધારિત મધુબન ડેમ ઇનફ્લો-આઉટફ્લો, દરવાજાની સ્થિતિ અને ભૈરવીથી વલસાડ શહેર (છીપવાડ) સુધીના પૂરના મોજાનો આગમન સમય (Wave Velocity: 2.8 - 3.5 m/s).
+          </p>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>4. RainViewer Live Doppler Rain Radar & Clouds</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            દક્ષિણ ગુજરાત અને વલસાડ દરિયાકાંઠા પર વાદળો અને વરસાદી વાદળોની વાસ્તવિક રડાર ગતિવિધિનું જીવંત સેટેલાઇટ ટાઇલ્સ સ્ટ્રીમ.
+          </p>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>5. Open-Meteo Marine & ECMWF Ocean Wave Model</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            અરબી સમુદ્ર (વલસાડ 63 કિમી દરિયાકાંઠો) પર વાસ્તવિક મોજાની ઊંચાઈ (Wave Height m), સ્વેલ મોજા, દિશા અને નદી મુખ પર હાઈ ટાઇડ બેકફ્લો સર્જ મોનિટરિંગ.
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: marine-api.open-meteo.com/v1/marine (Valsad Coast Grid)
+          </div>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>6. Open-Meteo / CPCB Industrial Air Quality & Chemical Sensors</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            વાપી જીઆઈડીસી કેમિકલ હબ અને વલસાડ શહેરમાં વાસ્તવિક SO₂, NO₂, CO, PM2.5, PM10, ઓઝોન અને વાયુ પ્રદૂષણ ઇન્ડેક્સ (AQI) નું રીઅલ-ટાઇમ માપન.
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: air-quality-api.open-meteo.com/v1/air-quality (Vapi GIDC & Valsad)
+          </div>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>7. Open-Meteo Soil Hydrology & 4-Layer Catchment Saturation</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            કપરાડા અને ધરમપુર પર્વતીય કેચમેન્ટમાં 4 સ્તરીય જમીન ભેજ (0-27 cm) અને સપાટી રનઓફ સંતૃપ્તિ ગુણાંક (Runoff Multiplier 0.40 - 0.98).
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: api.open-meteo.com/v1/forecast (Soil Moisture 4-Layer Profile)
+          </div>
+        </div>
+
+        <div class="data-source-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>8. USGS Real-Time Regional Seismic Tremor Feed</b>
+            <span class="data-source-badge" style="background:#c4eed0;color:#072711">ONLINE / ACTIVE</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--md-sys-color-outline);">
+            દક્ષિણ ગુજરાત, ખંભાત અખાત અને પશ્ચિમ ભારત ફોલ્ટલાઇનમાં 24 કલાકમાં નોંધાયેલ ભૂકંપની તીવ્રતા અને કેન્દ્રબિંદુનું જીવંત સેટેલાઇટ મોનિટરિંગ.
+          </p>
+          <div style="font-size:0.75rem;font-family:monospace;color:var(--md-sys-color-primary)">
+            Endpoint: earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions" style="margin-top:16px;">
+        <button class="m3-btn m3-btn-primary" onclick="window.vdmsApp.closeDataSourcesModal()">સમજાઈ ગયું (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Doppler Weather Radar & 7-Day Forecast Modal -->
+  <div class="m3-dialog-backdrop" id="weather-radar-modal">
+    <div class="m3-dialog-box" style="max-width:850px;width:92%;" role="dialog" aria-modal="true" aria-labelledby="radar-modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="radar-modal-title" style="color:var(--md-sys-color-primary)" data-i18n="live_radar_title">🛰️ લાઇવ ડોપ્લર વરસાદ રડાર અને વાદળો</h3>
+        <button class="m3-icon-btn" onclick="window.vdmsApp.closeWeatherRadarModal()">✕</button>
+      </div>
+
+      <!-- Radar Frame / Visualizer -->
+      <div style="background:var(--md-sys-color-surface-container-high);border-radius:var(--md-shape-lg);overflow:hidden;border:1px solid var(--md-sys-color-outline-variant);height:320px;position:relative;">
+        <iframe id="rainviewer-radar-frame" src="https://www.rainviewer.com/map.html?loc=20.6030,72.9290,9&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&c=1&o=90&lm=1&layer=radar&sm=1&sn=1" style="width:100%;height:100%;border:none;" title="Valsad Realtime Rain Radar"></iframe>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:0.75rem;color:var(--md-sys-color-outline)">
+        <span>📍 Center: Valsad District (20.603° N, 72.929° E) | Doppler Rain Radar Stream</span>
+        <button class="m3-btn-small" onclick="document.getElementById('rainviewer-radar-frame').src = document.getElementById('rainviewer-radar-frame').src">🔄 રિફ્રેશ રડાર</button>
+      </div>
+
+      <!-- 7-Day Forecast Row -->
+      <div style="margin-top:16px;">
+        <h4 style="font-size:0.95rem;margin-bottom:8px;" data-i18n="live_7day_forecast">આગામી 7 દિવસનું વરસાદ અનુમાન</h4>
+        <div class="forecast-grid" id="forecast-7day-container"></div>
+      </div>
+
+      <div class="dialog-actions" style="margin-top:16px;">
+        <button class="m3-btn m3-btn-tonal" onclick="window.vdmsApp.closeWeatherRadarModal()">બંધ કરો (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (< 768px) -->
+  <nav class="bottom-nav-bar" aria-label="Mobile Bottom Navigation">
+    <a href="#command" class="bottom-nav-item active" data-tab="command">
+      <div class="bottom-nav-pill">📊</div>
+      <span data-i18n="nav_command">કમાન્ડ</span>
+    </a>
+    <a href="#map" class="bottom-nav-item" data-tab="map">
+      <div class="bottom-nav-pill">🗺️</div>
+      <span data-i18n="nav_map">નકશો</span>
+    </a>
+    <a href="#villages" class="bottom-nav-item" data-tab="villages">
+      <div class="bottom-nav-pill">🏘️</div>
+      <span data-i18n="nav_villages">ગામો</span>
+    </a>
+    <a href="#sos" class="bottom-nav-item" data-tab="sos">
+      <div class="bottom-nav-pill">🚨</div>
+      <span data-i18n="nav_sos">SOS</span>
+    </a>
+    <a href="#more" class="bottom-nav-item" data-tab="more">
+      <div class="bottom-nav-pill">✨</div>
+      <span data-i18n="nav_more_services">સેવાઓ</span>
+    </a>
+  </nav>
+
+  <!-- Mobile "More Services" Bottom Sheet Drawer -->
+  <div class="m3-bottom-sheet-backdrop" id="more-services-sheet" onclick="if(event.target===this) window.vdmsApp.closeMoreSheet()">
+    <div class="m3-bottom-sheet-drawer" role="dialog" aria-modal="true">
+      <div class="bottom-sheet-drag-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h3 style="font-size:1.1rem;" data-i18n="more_sheet_title">✨ તમામ આપત્તિ વ્યવસ્થાપન મોડ્યુલ્સ</h3>
+          <p style="font-size:0.75rem;color:var(--md-sys-color-outline);" data-i18n="more_sheet_sub">વલસાડ જિલ્લા આપત્તિ પ્રણાલીના તમામ ઓપરેશનલ સાધનો.</p>
+        </div>
+        <button class="m3-icon-btn" onclick="window.vdmsApp.closeMoreSheet()">✕</button>
+      </div>
+
+      <div class="bottom-sheet-grid">
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('bridges')">
+          <span class="bottom-sheet-tile-icon">🌉</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_bridges">પુલ / કોઝવે</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('talukas')">
+          <span class="bottom-sheet-tile-icon">📈</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_talukas">તાલુકા જોખમ</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('volunteers')">
+          <span class="bottom-sheet-tile-icon">👤</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_volunteers">આપદા મિત્ર</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('sop')">
+          <span class="bottom-sheet-tile-icon">⚡</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_sop">ડિજિટલ એસઓપી</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('resources')">
+          <span class="bottom-sheet-tile-icon">🚤</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_resources">સાધન સામગ્રી</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('shelters')">
+          <span class="bottom-sheet-tile-icon">🏠</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_shelters">આશ્રયસ્થાનો</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('hospitals')">
+          <span class="bottom-sheet-tile-icon">🏥</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_hospitals">હોસ્પિટલ</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('historical')">
+          <span class="bottom-sheet-tile-icon">📜</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_historical">ઐતિહાસિક આપત્તિ</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('sitrep')">
+          <span class="bottom-sheet-tile-icon">📄</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_sitrep">દૈનિક સિટરિપ</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('efficiency')">
+          <span class="bottom-sheet-tile-icon">💡</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_efficiency">1/10 ખર્ચ મોડેલ</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('claims')">
+          <span class="bottom-sheet-tile-icon">🌾</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_claims">નુકસાન સહાય</span>
+        </div>
+        <div class="bottom-sheet-tile" onclick="window.vdmsApp.switchTab('data')">
+          <span class="bottom-sheet-tile-icon">📁</span>
+          <span class="bottom-sheet-tile-label" data-i18n="nav_data">ઓપન ડેટા</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal Dialog (Cmd + K / Ctrl + K) -->
+  <div class="command-palette-backdrop" id="command-palette-modal" onclick="if(event.target===this) window.vdmsApp.closeCommandPalette()">
+    <div class="command-palette-box" role="dialog" aria-modal="true">
+      <div class="command-search-header">
+        <span style="font-size:1.2rem;">🔍</span>
+        <input type="text" id="command-palette-input" placeholder="Type to search villages, bridges, hospitals, SOPs..." oninput="window.vdmsApp.filterCommandPalette(this.value)">
+        <button class="m3-btn-small" onclick="window.vdmsApp.closeCommandPalette()">ESC</button>
+      </div>
+      <div class="command-results-list" id="command-palette-results"></div>
+      <div class="command-footer">
+        <span><b>↑↓</b> to navigate | <b>↵</b> to select</span>
+        <span><b>ESC</b> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEOC Emergency Warning Siren & Voice Broadcaster Modal -->
+  <div class="m3-dialog-backdrop" id="siren-sound-modal" onclick="if(event.target===this) window.vdmsApp.closeSirenModal()">
+    <div class="m3-dialog-box" style="max-width:620px;" role="dialog" aria-modal="true" aria-labelledby="siren-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="siren-title" style="color:var(--md-sys-color-error)" data-i18n="siren_modal_title">🚨 ડીઈઓસી ઈમરજન્સી સાયરન અને વોઈસ એનાઉન્સર</h3>
+        <button class="m3-icon-btn" onclick="window.vdmsApp.closeSirenModal()">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--md-sys-color-outline)" data-i18n="siren_modal_desc">
+        વેબ ઓડિયો સિન્થેસાઇઝર દ્વારા 100% ઓફલાઇન આપત્તિ સાયરન અને ગુજરાતી વોઇસ બ્રોડકાસ્ટ.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:var(--md-sys-color-surface-container);padding:14px;border-radius:var(--md-shape-lg);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b data-i18n="siren_type_evac">⚠️ હાઈ-લો સ્થળાંતર સાયરન (Evacuation Siren)</b>
+            <div style="font-size:0.75rem;color:var(--md-sys-color-outline)">450Hz - 850Hz Dual Oscillator Frequency Sweep</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="m3-btn-small error" onclick="window.vdmsApp.playSiren('evac')" data-i18n="btn_play_sound">🔊 સાયરન</button>
+            <button class="m3-btn-small" onclick="window.vdmsApp.stopSiren()" data-i18n="btn_stop_sound">⏹️ બંધ કરો</button>
+          </div>
+        </div>
+
+        <div style="background:var(--md-sys-color-surface-container);padding:14px;border-radius:var(--md-shape-lg);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b data-i18n="siren_type_allclear">✅ ઓલ-ક્લિયર શાંતિ સાયરન (All Clear Chime)</b>
+            <div style="font-size:0.75rem;color:var(--md-sys-color-outline)">Harmonic C-Major Triad Harmonic Chime</div>
+          </div>
+          <button class="m3-btn-small primary" onclick="window.vdmsApp.playSiren('allclear')" data-i18n="btn_play_sound">🔊 ચાઇમ</button>
+        </div>
+
+        <div style="background:var(--md-sys-color-surface-container);padding:14px;border-radius:var(--md-shape-lg);">
+          <b data-i18n="siren_type_speech">📢 ગુજરાતી વોઈસ એનાઉન્સમેન્ટ (Voice Alert)</b>
+          <div style="font-size:0.75rem;color:var(--md-sys-color-outline);margin-bottom:8px;">Automated Text-to-Speech DEOC Public Address</div>
+          <textarea id="siren-custom-speech-text" rows="2" style="width:100%;padding:8px 12px;border-radius:var(--md-shape-md);border:1px solid var(--md-sys-color-outline);background:var(--md-sys-color-surface-container-low);color:var(--md-sys-color-on-surface);margin-bottom:8px;">આપત્તિ વ્યવસ્થાપન કન્ટ્રોલ રૂમ વલસાડ તરફથી ચેતવણી. ઔરંગા નદીનું જળસ્તર ભયજનક છે. નીચાણવાળા વિસ્તારના નાગરિકો સલામત આશ્રયસ્થાનમાં સ્થળાંતર કરો.</textarea>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button class="m3-btn-small primary" onclick="window.vdmsApp.speakAnnouncement()">📢 વોઇસ બ્રોડકાસ્ટ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="m3-btn m3-btn-tonal" onclick="window.vdmsApp.closeSirenModal()" data-i18n="btn_close">બંધ કરો (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari PWA Install Guide Sheet -->
+  <div class="m3-bottom-sheet-backdrop" id="ios-install-sheet" onclick="if(event.target===this) window.vdmsApp.closeIOSInstallGuide()">
+    <div class="m3-bottom-sheet-drawer" style="max-width:540px;">
+      <div class="bottom-sheet-drag-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="color:var(--md-sys-color-primary)" data-i18n="ios_install_title">📲 આઇફોન / આઇપેડ પર VDMS એપ ઇન્સ્ટોલ કરો</h3>
+        <button class="m3-icon-btn" onclick="window.vdmsApp.closeIOSInstallGuide()">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--md-sys-color-outline);margin-bottom:16px;">
+        ઇન્ટરનેટ વગર પણ 100% ઓફલાઇન કામ કરવા માટે તમારા iPhone/iPad પર એપ ઉમેરો:
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;background:var(--md-sys-color-surface-container);padding:16px;border-radius:var(--md-shape-lg);">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <span style="font-size:1.6rem;">1️⃣</span>
+          <span style="font-weight:600;font-size:0.9rem;" data-i18n="ios_install_step1">1. સફારી બ્રાઉઝરના તળિયે 'Share' (શેર) આઇકોન ⎋ પર ટેપ કરો.</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <span style="font-size:1.6rem;">2️⃣</span>
+          <span style="font-weight:600;font-size:0.9rem;" data-i18n="ios_install_step2">2. નીચે સ્ક્રોલ કરીને 'Add to Home Screen' (+) પસંદ કરો.</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <span style="font-size:1.6rem;">3️⃣</span>
+          <span style="font-weight:600;font-size:0.9rem;" data-i18n="ios_install_step3">3. હોમ સ્ક્રીન પરથી સીધી 100% ઓફલાઇન એપ વાપરો!</span>
+        </div>
+      </div>
+
+      <div class="dialog-actions" style="margin-top:16px;">
+        <button class="m3-btn m3-btn-primary" onclick="window.vdmsApp.closeIOSInstallGuide()" data-i18n="btn_close">સમજાઈ ગયું (Close)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Zero-Network Fast Local Scripts -->
+  <script src="js/data-store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/telemetry-engine.js"></script>
+  <script src="js/vector-map.js"></script>
+  <script src="js/village-explorer.js"></script>
+  <script src="js/bridge-monitor.js"></script>
+  <script src="js/taluka-analytics.js"></script>
+  <script src="js/volunteer-roster.js"></script>
+  <script src="js/historical-timeline.js"></script>
+  <script src="js/health-monitor.js"></script>
+  <script src="js/damage-claims.js"></script>
+  <script src="js/sop-navigator.js"></script>
+  <script src="js/resource-dispatcher.js"></script>
+  <script src="js/shelter-manager.js"></script>
+  <script src="js/sitrep-generator.js"></script>
+  <script src="js/efficiency-calc.js"></script>
+  <script src="js/data-vault.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
